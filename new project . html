@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PG Management - Login</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2f3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .box {
+            background: white;
+            padding: 30px;
+            width: 350px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px #999;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: 1px solid #aaa;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2a59ff;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        h2 { text-align: center; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>PG Management Login</h2>
+
+    <input type="email" placeholder="Email" id="email">
+    <input type="password" placeholder="Password" id="password">
+
+    <select id="role" style="width:100%;padding:12px;margin:8px 0;border-radius:5px;">
+        <option value="admin">Admin</option>
+        <option value="tenant">Tenant</option>
+    </select>
+
+    <button onclick="login()">Login</button>
+</div>
+
+<script>
+function login() {
+    let role = document.getElementById("role").value;
+
+    if (role === "admin") {
+        window.location.href = "admin_dashboard.html";
+    } else {
+        window.location.href = "tenant_dashboard.html";
+    }
+}
+</script>
+
+</body>
+</html>
